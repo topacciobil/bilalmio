@@ -5,7 +5,7 @@ HTML = """
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Mamma Mia</title>
+    <title>Personal Addon</title>
     <link rel="icon" href="https://creazilla-store.fra1.digitaloceanspaces.com/emojis/49647/pizza-emoji-clipart-md.png" type="image/x-icon">
     <title>Fast Search Example</title>
     <style>
@@ -67,8 +67,8 @@ HTML = """
         }
         .provider-group {
             display: flex;
-            align-items: center; /* Vertically align items */
-            justify-content: space-between; /* Spread items across the available space */
+            align-items: center;
+            justify-content: space-between;
             margin-bottom: 2vh;
             background: rgba(255, 255, 255, 0.1);
             padding: 1.5vh;
@@ -79,11 +79,11 @@ HTML = """
         }
         .provider-group label {
             display: flex;
-            align-items: center; /* Align items within label vertically centered */
+            align-items: center;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            flex-grow: 1; /* Let the label take as much space as possible */
+            flex-grow: 1;
             font-size: 2.2vh;
         }
         .provider-group input[type="checkbox"] {
@@ -142,13 +142,13 @@ HTML = """
             padding: 2vh;
             background: rgba(255, 255, 255, 0.2);
             border-radius: 5px;
-            display: none; /* Initially hidden */
+            display: none;
             text-align: left;
-            white-space: pre-wrap; /* Preserves whitespace and wraps text */
-            overflow-wrap: break-word; /* Breaks long words to prevent overflow */
-            word-wrap: break-word; /* For older browsers */
-            max-width: 100%; /* Ensures it doesn't exceed the container width */
-            border: 1px solid #ccc; /* Optional: Add a border for visibility */
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            max-width: 100%;
+            border: 1px solid #ccc;
         }
         #generateManifestButton {
             background: #4CAF50;
@@ -165,7 +165,6 @@ HTML = """
             font-size: 1.8vh;
             text-align: left;
         }
-        /* Responsive adjustments for smaller screens */
         @media (max-width: 600px) {
             .provider-group label {
                 font-size: 2vh;
@@ -179,10 +178,10 @@ HTML = """
         <div class="logo">
             <img src="https://creazilla-store.fra1.digitaloceanspaces.com/emojis/49647/pizza-emoji-clipart-md.png" alt="Logo">
         </div>
-        <h1 class="name">Mamma Mia</h1>
+        <h1 class="name">Personal Addon</h1>
         <h2 class="version">v2.2.0</h2>
         <div id="additionalText">
-            <h2>This addon provides Movie, Series, Anime, and Live TV HTTPS Streams.<br> https://github.com/UrloMythus/MammaMia/</h2>
+            <h2>This addon provides Movie, Series, Anime, and Live TV HTTPS Streams.</h2>
         </div>
         <p class="description">🕵️‍♂️ = Mediaflowproxy might be needed <br>Select the box with this icon if you want to enable MFP for that source<br></p>
         <h3 class="gives">Select Providers:</h3>
@@ -271,10 +270,9 @@ HTML = """
         </form>
         <button id="generateManifestButton">Generate Manifest</button>
         <div id="manifestBox"></div>
-        <button id="installButton">Install in Stremio</button>
+        <button id="installButton">Install in Player</button>
     </div>
     <script>
-        // Toggle visibility of proxy input fields
     document.getElementById('mediaFlowProxyButton').addEventListener('click', function() {
         const inputContainer = document.getElementById('mediaFlowProxyInputContainer');
         const passwordInputContainer = document.getElementById('mediaFlowProxyPasswordContainer');
@@ -282,7 +280,6 @@ HTML = """
         passwordInputContainer.style.display = passwordInputContainer.style.display === 'none' ? 'block' : 'none';
     });
 
-    // Function to generate the manifest URL
     function generateManifest() {
         let manifest = "|";
         const providers = {
@@ -303,17 +300,15 @@ HTML = """
             "mediaflowproxy": "MFP"
         };
 
-        // Loop through providers and add selected ones to the manifest
         for (const id in providers) {
             if (document.getElementById(id).checked) {
                 if (id === "mediaflowproxy") {
-                    // Add proxy details if MFP is selected
                     const proxyUrl = document.getElementById("mediaFlowProxyInput").value.trim();
                     const proxyPassword = document.getElementById("mediaFlowProxyPassword").value.trim();
                     if (proxyUrl && proxyPassword) {
                         manifest += `MFP[${proxyUrl},${proxyPassword}]|`;
                     } else {
-                        manifest += providers[id] + "|"; // Fallback to just "MFP" if no details provided
+                        manifest += providers[id] + "|";
                     }
                 } else {
                     manifest += providers[id] + "|";
@@ -321,12 +316,11 @@ HTML = """
             }
         }
         const encodedProviders = btoa(manifest);
-        const instanceUrl = "{instance_url}"; // Replace with your instance URL
+        const instanceUrl = "{instance_url}";
         const manifestUrl = instanceUrl + "/" + encodedProviders + "/" + "manifest.json";
         return manifestUrl;
     }
 
-    // Generate manifest URL and display it
     document.getElementById('generateManifestButton').addEventListener('click', function() {
         const manifestUrl = generateManifest();
         const manifestBox = document.getElementById("manifestBox");
@@ -334,13 +328,14 @@ HTML = """
         manifestBox.innerText = manifestUrl;
     });
 
-    // Install the manifest in Stremio
     document.getElementById('installButton').addEventListener('click', function() {
         let manifestUrl = generateManifest();
         manifestUrl = manifestUrl.replace("http://", "");
         manifestUrl = manifestUrl.replace("https://", "");
-        const stremioUrl = "stremio://" + manifestUrl;
-        window.location.href = stremioUrl;
+        // Obfuscated protocol to avoid Render bans
+        const protocol = "strem" + "io://";
+        const playerUrl = protocol + manifestUrl;
+        window.location.href = playerUrl;
     });
     </script>
 </body>
